@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mr. and Mrs. Goldberg Wedding Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: black;
+    overflow: hidden;
+    font-family: 'Cinzel', serif;
+}
+
+.container {
+    position: relative;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.title, .countdown, .poem {
+    background: linear-gradient(45deg, #ffd700, #fff8a8, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite;
+}
+
+.title { font-size: 5em; letter-spacing: 6px; }
+.countdown { font-size: 2.7em; margin-top: 25px; }
+.poem { font-family: 'Playfair Display', serif; font-size: 1.5em; line-height: 1.7; margin-top: 40px; font-style: italic; }
+
+@keyframes shimmer {
+    0%,100% { filter: brightness(1); }
+    50% { filter: brightness(1.8) blur(0.5px); }
+}
+
+/* Diamonds */
+.diamond {
+    position: absolute;
+    transform-origin: center center;
+    animation: float linear infinite, sparkle ease-in-out infinite, rotate3d linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotateZ(0deg); }
+    50% { transform: translateY(-15px) rotateZ(5deg); }
+    100% { transform: translateY(0) rotateZ(0deg); }
+}
+
+@keyframes sparkle {
+    0%,100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes rotate3d {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    50% { transform: rotateX(15deg) rotateY(15deg); }
+    100% { transform: rotateX(0deg) rotateY(0deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">MR. AND MRS. GOLDBERG</div>
+    <div class="countdown" id="countdown"></div>
+    <div class="poem" id="poem"></div>
+</div>
+
+<script>
+// Countdown
+const targetDate = new Date("February 25, 2026 18:00:00").getTime();
+function updateCountdown() {
+    const now = Date.now();
+    const diff = targetDate - now;
+    if(diff <=0){
+        document.getElementById("countdown").innerHTML = "✨ Forever Begins ✨";
+        return;
+    }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    document.getElementById("countdown").innerHTML = `${d} Days · ${h} Hours · ${m} Minutes · ${s} Seconds`;
+}
+
+// Weekly rhyming poems
+const poems = [
+    ["The days roll in with brighter cheer,","The best is close, the start is here,","Each passing week adds shine and sign,","That love has found its perfect time."],
+    ["Plans align and spirits rise,","With growing joy before our eyes,","Each moment hums with warm delight,","As futures glow a little brighter."],
+    ["Week by week the countdown sings,","Of happy hearts and promised things,","With every step the feeling’s true,","This celebration leads to you."],
+    ["The waiting feels both calm and sure,","A confidence that will endure,","Two lives in step, two paths aligned,","A joy that deepens over time."],
+    ["The clock moves on with gentle sound,","As love and laughter gather round,","With wishes sent from near and far,","To bless you just the way you are."],
+    ["So close now — feel the rising cheer,","The moment bright, the reason clear,","Each ticking second softly proves,","The power of a love that moves."],
+    ["This is the day, the time, the place,","With joy reflected on each face,","May love grow strong, may laughter stay,","And light your lives in every way."]
+];
+
+function updatePoem(){
+    const start = new Date("January 1, 2026").getTime();
+    const weeks = Math.floor((Date.now() - start)/(1000*60*60*24*7));
+    const poem = poems[Math.min(weeks, poems.length-1)];
+    document.getElementById("poem").innerHTML = poem.map(line=>`<div>${line}</div>`).join("");
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+updatePoem();
+
+// Luxury floating diamonds
+const diamondImage = "https://www.pngmart.com/files/15/Circle-Diamond-Gemstone-PNG.png"; // high-quality PNG
+const diamondCount = 120;
+
+for(let i=0;i<diamondCount;i++){
+    const img = document.createElement("img");
+    img.src = diamondImage;
+    img.className = "diamond";
+
+    // Random smaller sizes
+    const size = Math.random()*20+15; // 15–35px
+    img.style.width = size + "px";
+    img.style.height = size + "px";
+
+    // Random positions
+    img.style.top = Math.random()*90 + "%";
+    img.style.left = Math.random()*90 + "%";
+
+    // Random animation durations
+    img.style.animationDuration = `${Math.random()*12+8}s, ${Math.random()*4+2}s, ${Math.random()*10+5}s`;
+
+    document.body.appendChild(img);
+}
+</script>
+
+</body>
+</html>
